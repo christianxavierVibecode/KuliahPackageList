@@ -1,0 +1,6 @@
+Saya sedang mengerjakan laporan praktikum mata kuliah [xxx] dengan materi [xxx], saya perlu bantuan anda untuk membuat sebuah teks penjelasan untuk bagian sub bab tujuan praktikum, dasar teori dan kesimpulan.
+
+Saya melampirkan 2 buah file di antaranya :
+1. File modul dengan judul "xxx" : Tugas anda ialah menganalisi dan mempelajari isinya untuk di gunakan sebagai referensi materi.
+
+2. file template laporan dengan judul "xxx" : Tugas anda ialah menganalisi dan mempelajari isinya untuk dijadikan sebagai referensi gaya penulisan untuk isi tujuan praktikum yang akan anda berikan.
