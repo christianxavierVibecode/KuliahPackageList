@@ -38,9 +38,9 @@ Script ini dirancang untuk kebutuhan pribadi dalam mengelola berkas perkuliahan 
 
 Tampilan interaksi langkah per langkah saat script dijalankan — dari banner pembuka, pemilihan mata kuliah, konfigurasi tambahan, hingga konfirmasi eksekusi.
 
-| Langkah 1 & 2 | Langkah 3 & 4 | Eksekusi & Summary |
-|:---:|:---:|:---:|
-| ![Tampilan Setup 1](https://drive.google.com/uc?export=view&id=1Iu_c3JSDXPRuTWq5GCX8o61XX4W2-frU) | ![Tampilan Setup 2](https://drive.google.com/uc?export=view&id=1xGpR8WZ_CzNB4K8Gomu3AP4ZA1mkTZMo) | ![Tampilan Setup 3](https://drive.google.com/uc?export=view&id=1ZvNJLQ3t31i5NONHPmqb7GO01zDyN9EU) |
+|           Langkah 1 & 2           |             Langkah 3 & 4              |         Eksekusi & Summary          |
+| :-------------------------------: | :------------------------------------: | :---------------------------------: |
+| ![Tampilan Setup 1](/img/001.PNG) |   ![Tampilan Setup 2](/img/002.PNG)    |  ![Tampilan Setup 3](/img/003.PNG)  |
 | Banner, pilih jenis & mata kuliah | Input modul, materi & konfigurasi flag | Proses eksekusi dan ringkasan akhir |
 
 ### Hasil Pasca-Setup
@@ -49,15 +49,15 @@ Setelah eksekusi selesai, script secara otomatis membuka aplikasi dan file yang 
 
 **VS Code terbuka otomatis di folder SourceCode**
 
-![VS Code terbuka otomatis](https://drive.google.com/uc?export=view&id=1UCkNAsxj6oBGI_OzbrIR44_JbwAzM7Xk)
+![VS Code terbuka otomatis](/img/004.PNG)
 
 **Dua file `.txt` yang di-generate terbuka di editor default**
 
-![File TXT hasil generate](https://drive.google.com/uc?export=view&id=11RA0mWMfs4iRjzu7oyEmET3LoeOYc2nk)
+![File TXT hasil generate](/img/005.PNG)
 
 **Struktur folder dan file hasil generate script**
 
-![Struktur file dan folder output](https://drive.google.com/uc?export=view&id=1Cd_zGGHxa0FDgVPFz2nJhwEC8nQSiS1A)
+![Struktur file dan folder output](/img/006.PNG)
 
 ---
 
@@ -105,17 +105,17 @@ Nilai `None` pada `nama_file_template` menandakan mata kuliah tanpa template (ka
 
 Kumpulan fungsi helper yang membangun tampilan terminal menggunakan ANSI escape codes. Fungsi-fungsi ini tidak mengandung logika bisnis — murni untuk presentasi.
 
-| Fungsi | Kegunaan |
-|---|---|
-| `print_banner()` | Header pembuka dengan box double-line dan timestamp |
-| `section_header(title)` | Sub-header per langkah interaksi |
-| `log_ok(msg)` | Pesan sukses dengan ikon ✔ hijau |
-| `log_warn(msg)` | Pesan peringatan dengan ikon ⚠ kuning |
-| `log_error(msg)` | Pesan error dengan ikon ✖ merah tebal |
-| `log_info(msg)` | Pesan informasi dengan ikon ➜ cyan |
-| `log_auto(msg)` | Pesan otomatisasi dengan ikon ⚡ magenta |
-| `prompt_input(label, hint)` | Input prompt yang konsisten dengan hint opsional |
-| `print_summary(...)` | Ringkasan hasil eksekusi di akhir script |
+| Fungsi                      | Kegunaan                                            |
+| --------------------------- | --------------------------------------------------- |
+| `print_banner()`            | Header pembuka dengan box double-line dan timestamp |
+| `section_header(title)`     | Sub-header per langkah interaksi                    |
+| `log_ok(msg)`               | Pesan sukses dengan ikon ✔ hijau                    |
+| `log_warn(msg)`             | Pesan peringatan dengan ikon ⚠ kuning               |
+| `log_error(msg)`            | Pesan error dengan ikon ✖ merah tebal               |
+| `log_info(msg)`             | Pesan informasi dengan ikon ➜ cyan                  |
+| `log_auto(msg)`             | Pesan otomatisasi dengan ikon ⚡ magenta            |
+| `prompt_input(label, hint)` | Input prompt yang konsisten dengan hint opsional    |
+| `print_summary(...)`        | Ringkasan hasil eksekusi di akhir script            |
 
 ### Lapisan Core Functions
 
@@ -258,12 +258,14 @@ Empat output bersifat opsional dan dikontrol lewat input `y/n`:
 Ketika `flag_prompt` aktif, script menghasilkan teks prompt terstruktur yang siap di-copy ke ChatGPT atau Claude. Prompt berisi instruksi untuk menganalisis dua file referensi (modul dan template laporan) guna menghasilkan teks tujuan praktikum, dasar teori, dan kesimpulan.
 
 Nilai referensi file diisi otomatis dengan format default jika user menekan Enter:
+
 - Referensi materi: `Modul {N} {MATKUL} - {Materi}.pdf`
 - Referensi template: `Template Laporan {MATKUL}.pdf`
 
 ### Pasca-Setup Automation
 
 Setelah semua file berhasil dibuat, script secara otomatis membuka:
+
 - VS Code di folder `/SourceCode` via CLI `code` (jika `flag_src` aktif)
 - File Note di editor teks default OS (jika `flag_note` aktif)
 - File MergedPrompt di editor teks default OS (jika `flag_prompt` aktif)
@@ -273,6 +275,7 @@ Setiap aksi otomatisasi dilindungi dengan pengecekan ganda — cek flag dan cek 
 ### Ringkasan Eksekusi
 
 Di akhir script, ditampilkan summary box berwarna hijau yang memuat:
+
 - Identitas laporan (jenis, matkul, modul, materi)
 - Daftar output yang berhasil dibuat
 - Referensi prompt (jika aktif)
@@ -283,14 +286,14 @@ Di akhir script, ditampilkan summary box berwarna hijau yang memuat:
 
 Seluruh output menggunakan ANSI escape codes untuk membedakan jenis pesan secara visual:
 
-| Warna | Makna |
-|---|---|
-| Cyan | Header, prompt input, info navigasi |
-| Hijau | Sukses, summary selesai |
-| Kuning | Warning, garis konfirmasi |
-| Merah | Error, kegagalan kritis |
-| Magenta | Aksi otomatisasi pasca-setup |
-| Abu-abu | Label, hint, teks sekunder |
+| Warna   | Makna                               |
+| ------- | ----------------------------------- |
+| Cyan    | Header, prompt input, info navigasi |
+| Hijau   | Sukses, summary selesai             |
+| Kuning  | Warning, garis konfirmasi           |
+| Merah   | Error, kegagalan kritis             |
+| Magenta | Aksi otomatisasi pasca-setup        |
+| Abu-abu | Label, hint, teks sekunder          |
 
 ### Penanganan Ctrl+C
 
@@ -367,34 +370,34 @@ Script akan membuat folder output di dalam direktori aktif saat dijalankan.
 
 ## Referensi Fungsi
 
-| Fungsi | Parameter | Return | Keterangan |
-|---|---|---|---|
-| `generateFileName` | modul, materi, pilih_jenis, matkul | `str` | Nama file laporan tanpa ekstensi |
-| `generateNoteName` | modul, materi, pilih_jenis, matkul | `str` | Nama file catatan tanpa ekstensi |
-| `generateMergedPrompt` | materi, matkul, ref_materi, ref_template | `str` | Teks prompt AI multi-baris |
-| `defaultValueReferensiMateri` | modul, matkul, materi | `str` | Default nama file modul referensi |
-| `defaultValueReferensiTemplate` | matkul | `str` | Default nama file template referensi |
-| `open_file_by_os` | filepath | `None` | Buka file di aplikasi default OS |
-| `print_summary` | *(13 parameter)* | `None` | Cetak ringkasan eksekusi ke terminal |
+| Fungsi                          | Parameter                                | Return | Keterangan                           |
+| ------------------------------- | ---------------------------------------- | ------ | ------------------------------------ |
+| `generateFileName`              | modul, materi, pilih_jenis, matkul       | `str`  | Nama file laporan tanpa ekstensi     |
+| `generateNoteName`              | modul, materi, pilih_jenis, matkul       | `str`  | Nama file catatan tanpa ekstensi     |
+| `generateMergedPrompt`          | materi, matkul, ref_materi, ref_template | `str`  | Teks prompt AI multi-baris           |
+| `defaultValueReferensiMateri`   | modul, matkul, materi                    | `str`  | Default nama file modul referensi    |
+| `defaultValueReferensiTemplate` | matkul                                   | `str`  | Default nama file template referensi |
+| `open_file_by_os`               | filepath                                 | `None` | Buka file di aplikasi default OS     |
+| `print_summary`                 | _(13 parameter)_                         | `None` | Cetak ringkasan eksekusi ke terminal |
 
 ---
 
 ## Penanganan Error
 
-| Kondisi | Perilaku |
-|---|---|
-| Input bukan angka saat pilih jenis/matkul | `log_error` + `sys.exit(1)` |
-| ID mata kuliah tidak ada di dictionary | `log_error` + `sys.exit(1)` |
-| Template mata kuliah bernilai `None` | `log_error` + `sys.exit(1)` |
-| Modul atau materi dikosongkan | `log_error` + `sys.exit(1)` |
-| Konfirmasi eksekusi dijawab selain `y` | `log_warn` + `sys.exit(0)` |
-| Template tidak ditemukan di warehouse | `log_warn` — eksekusi dilanjutkan |
-| VS Code CLI tidak terdaftar di PATH | `log_warn` — eksekusi dilanjutkan |
-| Error filesystem saat menulis berkas | `log_error` detail + `sys.exit(1)` |
-| Ctrl+C ditekan kapanpun | Pesan kustom + `sys.exit(0)` |
+| Kondisi                                   | Perilaku                           |
+| ----------------------------------------- | ---------------------------------- |
+| Input bukan angka saat pilih jenis/matkul | `log_error` + `sys.exit(1)`        |
+| ID mata kuliah tidak ada di dictionary    | `log_error` + `sys.exit(1)`        |
+| Template mata kuliah bernilai `None`      | `log_error` + `sys.exit(1)`        |
+| Modul atau materi dikosongkan             | `log_error` + `sys.exit(1)`        |
+| Konfirmasi eksekusi dijawab selain `y`    | `log_warn` + `sys.exit(0)`         |
+| Template tidak ditemukan di warehouse     | `log_warn` — eksekusi dilanjutkan  |
+| VS Code CLI tidak terdaftar di PATH       | `log_warn` — eksekusi dilanjutkan  |
+| Error filesystem saat menulis berkas      | `log_error` detail + `sys.exit(1)` |
+| Ctrl+C ditekan kapanpun                   | Pesan kustom + `sys.exit(0)`       |
 
 Exit code `0` berarti berhenti normal (dibatalkan user). Exit code `1` berarti berhenti karena error.
 
 ---
 
-*255410048 · Xavier Christian Rihi · S1 Informatika*
+_255410048 · Xavier Christian Rihi · S1 Informatika_
